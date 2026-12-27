@@ -2,6 +2,12 @@
 
 A Chataigne module to control grandMA3 via OSC
 
+## Install
+
+In Chataigne, choose _File > Community Modules Manager_ and install _grandMA3_. Then add _Software > grandMA3_ to your project.
+
+To install it by hand, download the zip of a [release](https://github.com/yastefan/grandMA3-Chataigne-Module/releases) or of this repository, and put the unzipped folder in `Documents/Chataigne/modules`. Then choose _File > Reload Custom Modules_.
+
 ## Purpose
 
 This Chataigne module facilitates the mapping of external sources to grandMA3 via the OSC interface. The faders and buttons of executors as well as directly of sequences can be changed. Of course there is also a function to send commands (cmd) to grandMA3. For all those who only use an onPC node there is the possibility to toggle "blind" and "freeze" and display the status for example on a midi controller.
