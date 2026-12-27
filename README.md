@@ -2,6 +2,12 @@
 
 A Chataigne module to control grandMA3 via OSC
 
+## Install
+
+In Chataigne, choose _File > Community Modules Manager_ and install _grandMA3_. Then add _Software > grandMA3_ to your project.
+
+To install it by hand, download the zip of a [release](https://github.com/yastefan/grandMA3-Chataigne-Module/releases) or of this repository, and put the unzipped folder in `Documents/Chataigne/modules`. Then choose _File > Reload Custom Modules_.
+
 ## Purpose
 
 This Chataigne module facilitates the mapping of external sources to grandMA3 via the OSC interface. The faders and buttons of executors as well as directly of sequences can be changed. Of course there is also a function to send commands (cmd) to grandMA3. For all those who only use an onPC node there is the possibility to toggle "blind" and "freeze" and display the status for example on a midi controller.
@@ -21,9 +27,11 @@ The following functions are implemented in the plugin:
     - Move Sequence Fader
     - Push Sequence Button
     - Track Sequence Running Status
+- Group and World
+    - [Track and Control Faders and Buttons](#groups-worlds--masters)
 - Master
     - Move Master Fader
-    - [Move Master BPM Fader](#bpm-faders)
+    - [Track and Control Faders and Buttons](#groups-worlds--masters)
 - Speed
     - Move SpeedMaster Fader
     - [Move SpeedMaster BPM Fader](#bpm-faders)
@@ -52,7 +60,11 @@ grandMA3 2.5 changed the OSC syntax for sequences. A **Compatibility** dropdown 
 
 **2.5+ is the default.** If you are still on grandMA3 2.2–2.4, switch that dropdown or sequence control will not hit the right objects. This is a potentially breaking change if you update the module while running older than 2.5.
 
-This module requires grandMA3 **2.2 or later**.
+This module requires grandMA3 **2.2 or later**, because 2.2 changed the OSC addresses. It was tested with 2.4 and 2.5.
+
+**Move Master Fader** did not move the right master for _Blind_, _SoundOut_, _SoundIn_ and _SoundFade_. _Highlite_, _Lowlight_, _Solo_, _Blind_ and the program and executor masters must be moved with commands, so _Receive Command_ must be on in grandMA3's OSC settings.
+
+The Grand Masters _Speed_ and _ProgramSpeed_ do nothing and are only listed for older projects. grandMA3 1.9 removed _ProgramSpeed_ and took _Speed_ out of its menus, and 2.3 renamed _Speed_ to _Reserved_. **Move Master BPM Fader** only worked with those two and has been removed. Use **Move SpeedMaster BPM Fader** instead.
 
 ## Encoder
 
@@ -61,7 +73,7 @@ If you want other endless encoders supported, feel free to adapt the code and se
 
 ## BPM Faders
 
-The BPM faders allow to send BPM values (beats per minute) to executors or masters instead of values between 0 and 100%. This allows speeds in grandMA3 to be synchronized with external sources as:
+The BPM faders allow to send BPM values (beats per minute) to SpeedMasters instead of values between 0 and 100%. This allows speeds in grandMA3 to be synchronized with external sources as:
 
 - Ableton Link
 - Midiclock
@@ -99,6 +111,15 @@ You only need to use _Learn from oscInput_ during this training phase. As long
 as _OSC Input_ is enabled and the plugin instance knows about your sequences,
 it will continue to receive and update whenever MA3 sends an OSC event.
 
+Learned values are saved with your Chataigne project. Projects saved with an older
+version of this plugin did not keep them, so those need to be taught once more and
+saved again.
+
+To remove a sequence you no longer need, click the remove button next to it in the
+plugin's _Values_ (this cannot be undone). _Clear Values_ in the plugin parameters
+removes everything, including the _Control_ and _Startshow_ values, which come back
+when you reopen the project.
+
 The plugin features a special parameter in each sequence's value container
 called _Running_. As long as the plugin has simply learned about the existence
 of a sequence, it will attempt to track and follow any changes from MA3 (e.g.
@@ -107,6 +128,16 @@ of whether those parameters were added in the learning phase. If the plugin
 believes your sequence is on/running, the _Running_ value will be `true`,
 and `false` when off/stopped. This can be especially useful in mapping sequences
 to status indicators.
+
+### Groups, Worlds & Masters
+
+These are learned in the same way, and their values work in both directions.
+
+- Buttons are triggers, except those you hold, such as _Flash_ or _Black_.
+- _Blind_, _ExecutorTime_ and _ExecutorXFade_ cannot be learned, because grandMA3 sends
+  the same message for all three.
+- The _World_ master is learned as the selected world, e.g. _Worlds_ > _1_.
+- If a sequence shows up as a group, check the **Compatibility** setting.
 
 ## Boothmate
 

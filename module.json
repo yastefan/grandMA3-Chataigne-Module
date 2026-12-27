@@ -3,8 +3,8 @@
   "type":"OSC",
   "path":"Software",
   
-  "version":"1.4.0",
-  "description":"A Chataigne module to control grandMA3 via OSC. Attention breaking changes in version 1.0.0 - An update will break existing mappings. If time critical consider staying on version 0.8.5 for now",
+  "version":"1.5.0",
+  "description":"A Chataigne module to control grandMA3 via OSC. Supports grandMA3 2.2 or later.",
   "url":"https://github.com/yastefan/grandMA3-Chataigne-Module",
   "downloadURL":"https://github.com/yastefan/grandMA3-Chataigne-Module/archive/refs/heads/main.zip",
 
@@ -244,7 +244,7 @@
             "Select": "Select",
             "SelFix": "SelFix",
             "Speed1": "Speed1",
-            "Swop": "Swop",
+            "Swop": "Swap",
             "Time": "Time",
             "Temp": "Temp",
             "Toggle": "Toggle",
@@ -262,44 +262,27 @@
       {
         "GrandMaster": 
         {
-          "type":"Enum", "options": 
+          "type":"Enum", "description":"Speed and ProgramSpeed no longer work in grandMA3 and send nothing. They are only listed for older projects", "options": 
           {
-            "Master": "1", 
-            "World": "2", 
-            "Highlite": "3",
-            "Lowlight": "4",
-            "Solo": "5",
-            "Rate": "6",
-            "Speed": "7",
-            "ProgramTime": "8",
-            "ProgramXFade": "9",
-            "ExecutorTime": "10",
-            "ExecutorXFade": "11",
-            "ProgramSpeed": "12",
-            "Blind": "13",
-            "SoundOut": "14",
-            "SoundIn": "15",
-            "SoundFade": "16"
+            "Master": "Master", 
+            "World": "World", 
+            "Highlite": "Highlight",
+            "Lowlight": "Lowlight",
+            "Solo": "Solo",
+            "Rate": "Rate",
+            "ProgramTime": "ProgramTime",
+            "ProgramXFade": "ProgramXFade",
+            "ExecutorTime": "ExecutorTime",
+            "ExecutorXFade": "ExecutorXFade",
+            "Blind": "Blind",
+            "SoundOut": "SoundOut",
+            "SoundIn": "SoundIn",
+            "SoundFade": "SoundFade",
+            "Speed": "Speed",
+            "ProgramSpeed": "ProgramSpeed"
           }
         },
         "Value": {"type": "Float", "ui":"slider", "min":0, "max":1, "default":0, "mappingIndex": 0}
-      }
-    },
-    "Move Master BPM Fader":
-    {
-      "menu":"Master",  
-      "callback":"moveGrandMasterBpmFader",
-      "parameters":
-      {
-        "GrandMaster": 
-        {
-          "type":"Enum", "options": 
-          {
-            "Speed": "7",
-            "ProgramSpeed": "12"
-          }
-        },
-        "Value": {"type": "Float", "ui":"slider", "min":0, "max":225, "default":0, "mappingIndex": 0}
       }
     },
     "Move SpeedMaster Fader":

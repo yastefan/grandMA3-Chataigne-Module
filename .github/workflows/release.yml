@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check module version matches tag
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          version = json.loads(Path("module.json").read_text(encoding="utf-8"))["version"]
+          tag = os.environ["GITHUB_REF_NAME"]
+          if tag != version:
+              print(f"module.json version ({version}) does not match tag ({tag})")
+              sys.exit(1)
+          print(f"Version {version} matches tag {tag}")
+          PY
+
+      # Everything in the repository, except files and folders that start with a dot
+      - name: Zip the module
+        run: git archive --prefix=grandMA3-Chataigne-Module/ -o "grandMA3-Chataigne-Module-$GITHUB_REF_NAME.zip" HEAD -- . ':!.*'
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: "v${{ github.ref_name }}"
+          # Keeps the notes of a release that was written on GitHub, and adds these below
+          append_body: true
+          body: |
+            ## Install
+
+            Download **grandMA3-Chataigne-Module-${{ github.ref_name }}.zip** and unzip it.
+
+            - **New install:** put the `grandMA3-Chataigne-Module` folder in `Documents/Chataigne/modules`. In Chataigne, choose File > Reload custom modules, then add Software > grandMA3.
+            - **Update:** quit Chataigne, delete the old folder, which may be named `grandMA3-Chataigne-Module-main`, put the new one there, and open your project again.
+
+            See [README](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/README.md) for setup, use, and the versions tested.
+          files: grandMA3-Chataigne-Module-${{ github.ref_name }}.zip
+          fail_on_unmatched_files: true
